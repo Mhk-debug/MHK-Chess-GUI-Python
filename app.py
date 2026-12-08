@@ -1,3 +1,4 @@
+import math
 from pathlib import Path
 
 import customtkinter as ctk
@@ -26,7 +27,7 @@ class ChessApp(ctk.CTk):
         ).pack(padx=12, pady=(20, 10), anchor="center")
         
         self.main_frame = ctk.CTkFrame(self)
-        self.main_frame.pack(padx=20, pady=(10, 20))
+        self.main_frame.pack(padx=20, pady=(10, 15))
         self.main_frame.grid_columnconfigure(0, weight=1)
         self.main_frame.grid_columnconfigure(1, weight=0, minsize=340)
         self.dark_color = "#B58863"
@@ -60,17 +61,33 @@ class ChessApp(ctk.CTk):
 
         self.game_finish_dialog = None
 
+        self.bottom_row = ctk.CTkFrame(self, fg_color="transparent", height=10)
+        self.bottom_row.columnconfigure(0, weight=1)
+        self.bottom_row.columnconfigure(1, weight=1)
+        self.bottom_row.pack(padx=20, pady=(0, 10), fill="x")
+
         self.error = ctk.StringVar(value="")
         self.error_label = ctk.CTkLabel(
-            self,
+            self.bottom_row,
             textvariable=self.error,
             text_color=("#B91C1C", "#F87171"),
             font=ctk.CTkFont(size=15, weight="bold"),
             wraplength=360,
         )
-        # Hide initially until an error exists
-        self.error_label.pack_forget()
         self.error.trace_add("write", self._on_error_changed)
+        # Hide initially until an error exists
+        self.error_label.grid_forget()
+
+        self.claim_draw_btn = ctk.CTkButton(
+            self.bottom_row,
+            text="Claim Draw",
+            height=36,
+            fg_color=("gray75", "gray28"),
+            hover_color=("gray65", "gray36"),
+            text_color=("#111111", "#F3F4F6"),
+            command=self.claim_draw,
+        )
+        self.claim_draw_btn.grid_forget()
 
     def on_dark_color_change(self, color):
         self.dark_color = color
@@ -102,7 +119,11 @@ class ChessApp(ctk.CTk):
         self.refresh_ui()
 
     def refresh_ui(self):
+        self._determine_draw_claim_present()
         self.board_gui.draw_pieces(self.game.board)
+        move_count = math.ceil(len(self.game.move_history) / 2)
+        self.game_panel.move_count_label.configure(text=str(move_count))
+        self.game_panel.undo_btn.configure(state="normal" if move_count != 0 else "disabled")
         if self.game.game_state != IN_PROGRESS:
             self.show_game_finish_dialog()
 
@@ -170,14 +191,26 @@ class ChessApp(ctk.CTk):
             self.error.set(str(e))
             return False
 
+    def claim_draw(self):
+        self.game.claim_draw()
+        self.refresh_ui()
+
+    def _determine_draw_claim_present(self):
+        if self.game.draw_present():
+            if not self.claim_draw_btn.winfo_manager():
+                self.claim_draw_btn.grid(column=0, row=0, padx=(12, 0), pady=12, sticky="w")
+        else:
+            if self.claim_draw_btn.winfo_manager():
+                self.claim_draw_btn.grid_forget()
+
     def _on_error_changed(self, *_args):
         message = self.error.get().strip()
         if message:
             if not self.error_label.winfo_manager():
-                self.error_label.pack(padx=20, pady=(0, 12), anchor="center")
+                self.error_label.grid(column=1, row=0, padx=(0, 12), sticky="e")
         else:
             if self.error_label.winfo_manager():
-                self.error_label.pack_forget()
+                self.error_label.grid_forget()
 
 if __name__ == "__main__":
     app = ChessApp()

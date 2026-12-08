@@ -382,8 +382,8 @@ class Game:
         if self.half_move_counter == 100:
             return (True, DRAW_BY_50_MOVES_RULE)
 
-        for repetition in self.position_count.values():
-            if repetition == 3:
+        for pk, repetition in self.position_count.items():
+            if repetition == 3 and self.get_position_key() == pk:
                 return (True, THREEFOLD_REPETITION)
 
     def claim_draw(self):

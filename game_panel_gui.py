@@ -18,12 +18,10 @@ class GamePanelGUI(ctk.CTkFrame):
                 on_reset=lambda: None,
                 update_square_color=lambda sc: None, 
                 initial_dark_color: str = DARK_DEFAULT,
-                move_count = 0,
                 width: int = 330
             ):
         super().__init__(parent, width=width, corner_radius=12)
 
-        self.move_count = move_count
         self.on_undo = on_undo
         self.on_reset = on_reset
         self.dark_color = initial_dark_color
