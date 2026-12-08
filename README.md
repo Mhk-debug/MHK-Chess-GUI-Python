@@ -19,7 +19,7 @@ A desktop chess application built with Python and CustomTkinter, implementing co
 * **Threefold & Fivefold Repetition:** Detects repeated board positions to allow claiming a draw at 3-fold repetition and enforces an automatic draw at 5-fold repetition.
 
 ### Interface & Game Controls
-* **FEN String Support:** Load custom board positions, castling rights, active turns, and move clocks directly from Forsyth–Edwards Notation (FEN). Although the GUI does not support a smooth fen import, you can change the fen through the ChessApp class in app.py
+* **FEN String Support:** Load custom board positions, castling rights, active turns, and move clocks directly from Forsyth–Edwards Notation (FEN). Although the GUI does not support a smooth fen import, you can change the fen through the ChessApp class in app.py.
 * **Move History & Undo:** Step backward through played moves cleanly (`Undo Move`) or start fresh (`Reset Game`).
 * **Live Move Counter:** Tracks total moves played in real time.
 * **Board Customization:** Interactive color picker (`Dark Square Color`) to customize dark square colors on the fly.
