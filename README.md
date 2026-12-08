@@ -3,7 +3,6 @@
 
 A desktop chess application built with Python and CustomTkinter, implementing complete FIDE-style chess rules, state validation, FEN loading, and a customizable dark-mode board interface.
 
-![App Screenshot](/assets/preview1.png)
 ![Second screenshot](/assets/preview2.png)
 
 ## Features
