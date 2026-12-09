@@ -33,8 +33,8 @@ A desktop chess application built with Python and CustomTkinter, implementing co
 
 1. **Clone the repository:**
 ```bash
-   git clone [https://github.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
-   cd your-repo-name
+   git clone https://github.com/Mhk-debug/MHK-Chess-GUI-Python.git
+   cd MHK-Chess-GUI-Python
 ```
 
 2. **Install dependencies:**
